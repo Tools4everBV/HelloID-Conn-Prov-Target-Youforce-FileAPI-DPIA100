@@ -1,5 +1,5 @@
 #################################################
-# HelloID-Conn-Prov-Target-RAET-FileAPI-DPIA100-Create
+# HelloID-Conn-Prov-Target-Youforce-FileAPI-DPIA100-Create
 # PowerShell V2
 #################################################
 
@@ -11,7 +11,7 @@ $Script:BaseUri = "https://fileapi.youforce.com/"
 
 #region functions
 
-function Resolve-RAET-FileAPI-DPIA100-HTTPError {
+function Resolve-Youforce-FileAPI-DPIA100-HTTPError {
     [CmdletBinding()]
     param (
         [Parameter(Mandatory,
@@ -37,7 +37,7 @@ function Resolve-RAET-FileAPI-DPIA100-HTTPError {
     }
 }
 
-function Get-RAET-FileAPI-DPIA100-ErrorMessage {
+function Get-Youforce-FileAPI-DPIA100-ErrorMessage {
     [CmdletBinding()]
     param (
         [Parameter(Mandatory,
@@ -71,7 +71,7 @@ function Get-RAET-FileAPI-DPIA100-ErrorMessage {
     }
 }
 
-function New-RAET-FileAPI-DPIA100-Session {
+function New-Youforce-FileAPI-DPIA100-Session {
     [CmdletBinding()]
     param (
         [Alias("Param1")] 
@@ -91,7 +91,7 @@ function New-RAET-FileAPI-DPIA100-Session {
     )
 
     #Check if the current token is still valid
-    $accessTokenValid = Confirm-RAET-FileAPI-DPIA100-AccessTokenIsValid
+    $accessTokenValid = Confirm-Youforce-FileAPI-DPIA100-AccessTokenIsValid
     if ($true -eq $accessTokenValid) {
         return
     }
@@ -133,7 +133,7 @@ function New-RAET-FileAPI-DPIA100-Session {
     }
     catch {
         $ex = $PSItem
-        $errorMessage = Get-RAET-FileAPI-DPIA100-ErrorMessage -ErrorObject $ex
+        $errorMessage = Get-Youforce-FileAPI-DPIA100-ErrorMessage -ErrorObject $ex
 
         Write-Warning "Error at Line '$($ex.InvocationInfo.ScriptLineNumber)': $($ex.InvocationInfo.Line). Error: $($($errorMessage.VerboseErrorMessage))"
 
@@ -145,7 +145,7 @@ function New-RAET-FileAPI-DPIA100-Session {
     }
 }
 
-function Confirm-RAET-FileAPI-DPIA100-AccessTokenIsValid {
+function Confirm-Youforce-FileAPI-DPIA100-AccessTokenIsValid {
     if ($null -ne $Script:expirationTimeAccessToken) {
         if ((Get-Date) -le $Script:expirationTimeAccessToken) {
             return $true
@@ -198,9 +198,9 @@ try {
     $output = "$processcode" + "$rubriekscode" + "$objectId" + "$indication" + "$exportDate" + "$creationUser" + "$value" + "$startDate" + "$spaces" + "$productionType"
 
     # Process
-    Write-Information "Exporting [$output] RAET-FileAPI-DPIA100 for account [$($personContext.Person.DisplayName)]"
+    Write-Information "Exporting [$output] Youforce-FileAPI-DPIA100 for account [$($personContext.Person.DisplayName)]"
 
-    New-RAET-FileAPI-DPIA100-Session -ClientId $actionContext.Configuration.clientId -ClientSecret $actionContext.Configuration.clientSecret -TenantId $actionContext.Configuration.tenantId
+    New-Youforce-FileAPI-DPIA100-Session -ClientId $actionContext.Configuration.clientId -ClientSecret $actionContext.Configuration.clientSecret -TenantId $actionContext.Configuration.tenantId
 
     $boundary = "foo_bar_baz"
     $LF = "`r`n"
@@ -229,13 +229,13 @@ try {
         $result = Invoke-WebRequest @splatUpdateParams
     }
     else {
-        Write-Information "[DryRun] RAET-FileAPI-DPIA100 export [$output] for account [$($personContext.Person.DisplayName)] will be executed during enforcement"
+        Write-Information "[DryRun] Youforce-FileAPI-DPIA100 export [$output] for account [$($personContext.Person.DisplayName)] will be executed during enforcement"
     }
 
     $outputContext.Data = $actionContext.Data
     $outputContext.AccountReference = $actionContext.Data.externalId
     
-    $auditLogMessage = "Export [$output] RAET-FileAPI-DPIA100 was successful. AccountReference is: [$($outputContext.AccountReference)]"
+    $auditLogMessage = "Export [$output] Youforce-FileAPI-DPIA100 was successful. AccountReference is: [$($outputContext.AccountReference)]"
             
     $outputContext.AccountCorrelated = $false
     $outputContext.success = $true
@@ -250,12 +250,12 @@ catch {
     $ex = $PSItem
     if ($($ex.Exception.GetType().FullName -eq 'Microsoft.PowerShell.Commands.HttpResponseException') -or
         $($ex.Exception.GetType().FullName -eq 'System.Net.WebException')) {
-        $errorObj = Resolve-RAET-FileAPI-DPIA100-HTTPError -ErrorObject $ex
-        $auditMessage = "Could not export RAET-FileAPI-DPIA100 for account [$($personContext.Person.DisplayName)]. Error: $($errorObj.FriendlyMessage)"
+        $errorObj = Resolve-Youforce-FileAPI-DPIA100-HTTPError -ErrorObject $ex
+        $auditMessage = "Could not export Youforce-FileAPI-DPIA100 for account [$($personContext.Person.DisplayName)]. Error: $($errorObj.FriendlyMessage)"
         Write-Warning "Error at Line  '$($errorObj.ScriptLineNumber)': $($errorObj.Line). Error: $($errorObj.ErrorDetails)"
     }
     else {
-        $auditMessage = "Could not export RAET-FileAPI-DPIA100 account [$($personContext.Person.DisplayName)]. Error: $($ex.Exception.Message)"
+        $auditMessage = "Could not export Youforce-FileAPI-DPIA100 account [$($personContext.Person.DisplayName)]. Error: $($ex.Exception.Message)"
         Write-Warning "Error at Line '$($ex.InvocationInfo.ScriptLineNumber)': $($ex.InvocationInfo.Line). Error: $($ex.Exception.Message)"
     }
     $outputContext.AuditLogs.Add([PSCustomObject]@{
